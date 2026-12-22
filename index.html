@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ER4 Consulting — Management That Transforms. Results That Last.</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,800;1,700;1,800&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --orange:       #F07C20;
+      --orange-dark:  #C5620F;
+      --orange-glow:  rgba(240,124,32,0.14);
+      --bg-base:      #101010;
+      --bg-elevated:  #1A1A1A;
+      --bg-floating:  #222222;
+      --text-muted:   #8A8A8A;
+      --border-dim:   rgba(240,124,32,0.18);
+      --border-mid:   rgba(240,124,32,0.38);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Barlow', sans-serif;
+      background: var(--bg-base);
+      color: #fff;
+      line-height: 1.7;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Noise grain overlay */
+    body::before {
+      content: '';
+      position: fixed; inset: 0; pointer-events: none; z-index: 1000;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      opacity: 0.5;
+    }
+
+    h1, h2, h3, h4, .display {
+      font-family: 'Barlow Condensed', sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    /* ─── NAV ─── */
+    .nav-link {
+      position: relative;
+      color: #bbb;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute; bottom: -3px; left: 0;
+      width: 0; height: 2px;
+      background: var(--orange);
+      transition: width 0.25s ease;
+    }
+    .nav-link:hover { color: #fff; }
+    .nav-link:hover::after { width: 100%; }
+    .nav-link:focus-visible { outline: 2px solid var(--orange); outline-offset: 4px; border-radius: 2px; }
+
+    /* ─── BUTTONS ─── */
+    .btn-primary {
+      display: inline-block;
+      background: var(--orange);
+      color: #fff;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 0.85rem 2.25rem;
+      border: 2px solid var(--orange);
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+      box-shadow: 0 4px 20px rgba(240,124,32,0.35);
+    }
+    .btn-primary:hover { background: var(--orange-dark); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(240,124,32,0.45); }
+    .btn-primary:active { transform: translateY(0); }
+    .btn-primary:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+    .btn-outline {
+      display: inline-block;
+      background: transparent;
+      color: var(--orange);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 0.85rem 2.25rem;
+      border: 2px solid var(--orange);
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
+    }
+    .btn-outline:hover { background: var(--orange); color: #fff; transform: translateY(-2px); }
+    .btn-outline:active { transform: translateY(0); }
+    .btn-outline:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+
+    /* ─── PILLAR CARDS ─── */
+    .pillar-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-dim);
+      transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+    .pillar-card:hover {
+      border-color: var(--orange);
+      transform: translateY(-6px);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.6), 0 0 48px rgba(240,124,32,0.1);
+    }
+
+    /* ─── SERVICE ROWS ─── */
+    .service-img {
+      position: relative;
+      overflow: hidden;
+    }
+    .service-img img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform 0.5s ease;
+    }
+    .service-img:hover img { transform: scale(1.04); }
+    .service-img::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(16,16,16,0.75) 0%, transparent 60%);
+    }
+    .service-img .img-badge {
+      position: absolute; bottom: 1rem; left: 1rem; z-index: 2;
+      background: var(--orange);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.75rem;
+      color: #fff;
+    }
+
+    /* ─── STAT BLOCKS ─── */
+    .stat-block {
+      background: var(--bg-floating);
+      border: 1px solid var(--border-dim);
+      padding: 1.5rem 1.25rem;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.35);
+    }
+
+    /* ─── FADE-UP ANIMATION ─── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+    .fade-up.delay-1 { transition-delay: 0.1s; }
+    .fade-up.delay-2 { transition-delay: 0.2s; }
+    .fade-up.delay-3 { transition-delay: 0.3s; }
+
+    /* ─── ICON BOX ─── */
+    .icon-box {
+      width: 68px; height: 68px; flex-shrink: 0;
+      background: rgba(240,124,32,0.1);
+      border: 1px solid rgba(240,124,32,0.3);
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    /* ─── DIAGONAL DIVIDER ─── */
+    .hero-clip { clip-path: polygon(0 0, 100% 0, 100% 92%, 0 100%); }
+
+    /* ─── SECTION LABEL ─── */
+    .section-label {
+      display: inline-block;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--orange);
+      border-bottom: 2px solid var(--orange);
+      padding-bottom: 0.2rem;
+      margin-bottom: 0.75rem;
+    }
+
+    /* ─── RADIAL GLOW ─── */
+    .radial-glow {
+      background:
+        radial-gradient(ellipse 60% 40% at 70% 50%, rgba(240,124,32,0.08) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 60% at 20% 60%, rgba(240,124,32,0.05) 0%, transparent 70%);
+    }
+
+    /* ─── FOOTER LINK ─── */
+    .footer-link {
+      color: #8A8A8A;
+      text-decoration: none;
+      font-size: 0.875rem;
+      transition: color 0.2s ease;
+    }
+    .footer-link:hover { color: var(--orange); }
+    .footer-link:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; border-radius: 2px; }
+
+    /* ─── CONTACT FIELD ─── */
+    .form-field {
+      background: var(--bg-floating);
+      border: 1px solid var(--border-dim);
+      color: #fff;
+      font-family: 'Barlow', sans-serif;
+      font-size: 0.95rem;
+      padding: 0.85rem 1rem;
+      width: 100%;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .form-field::placeholder { color: #555; }
+    .form-field:focus { border-color: var(--orange); box-shadow: 0 0 0 3px rgba(240,124,32,0.15); }
+
+    /* Horizontal rule */
+    .hr-orange { border: none; border-top: 1px solid rgba(240,124,32,0.2); }
+
+    /* Mobile menu */
+    #mobile-nav { display: none; }
+    #mobile-nav.open { display: flex; }
+  </style>
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════════
+       TOP CONTACT BAR
+  ══════════════════════════════════════════ -->
+  <div style="background:#0A0A0A; border-bottom:1px solid rgba(240,124,32,0.15);">
+    <div style="max-width:1200px; margin:0 auto; padding:0.55rem 2rem; display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap;">
+      <div style="display:flex; align-items:center; gap:2rem; flex-wrap:wrap;">
+        <a href="mailto:edureis.ER4@gmail.com" class="footer-link" style="display:flex;align-items:center;gap:0.5rem;font-size:0.8rem;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#F07C20" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          edureis.ER4@gmail.com
+        </a>
+        <a href="tel:+14034003958" class="footer-link" style="display:flex;align-items:center;gap:0.5rem;font-size:0.8rem;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#F07C20" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.67A2 2 0 012 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          +1 403 400 3958
+        </a>
+      </div>
+      <div style="display:flex;align-items:center;gap:1rem;">
+        <a href="#contact" class="footer-link" style="font-size:0.8rem;font-weight:600;color:var(--orange);letter-spacing:0.08em;text-transform:uppercase;">Get a Free Consultation</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       NAV
+  ══════════════════════════════════════════ -->
+  <nav style="background:rgba(16,16,16,0.97);backdrop-filter:blur(12px);border-bottom:1px solid rgba(240,124,32,0.12);position:sticky;top:0;z-index:900;box-shadow:0 4px 32px rgba(0,0,0,0.5);">
+    <div style="max-width:1200px;margin:0 auto;padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:72px;">
+
+      <!-- LOGO -->
+      <a href="#" style="text-decoration:none;display:flex;align-items:center;gap:0.5rem;flex-shrink:0;">
+        <div style="position:relative;width:52px;height:52px;display:flex;align-items:center;justify-content:center;">
+          <!-- Arc swoosh -->
+          <svg width="52" height="52" viewBox="0 0 52 52" fill="none" style="position:absolute;top:0;left:0;">
+            <path d="M8 20 A20 20 0 0 1 44 20" stroke="#F07C20" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+          </svg>
+          <div style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-style:italic;font-size:1.6rem;color:#F07C20;line-height:1;padding-top:6px;letter-spacing:-0.03em;">ER4</div>
+        </div>
+        <div style="display:flex;flex-direction:column;line-height:1;">
+          <span style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.1rem;color:#fff;letter-spacing:0.08em;text-transform:uppercase;">ER4</span>
+          <span style="font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:0.65rem;color:var(--orange);letter-spacing:0.2em;text-transform:uppercase;">CONSULTING</span>
+        </div>
+      </a>
+
+      <!-- DESKTOP NAV LINKS -->
+      <div style="display:flex;align-items:center;gap:2.25rem;" class="hidden-mobile">
+        <a href="#services" class="nav-link">Services</a>
+        <a href="#pillars" class="nav-link">Our Pillars</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#contact" class="nav-link">Contact</a>
+        <a href="#contact" class="btn-primary" style="padding:0.6rem 1.5rem;font-size:0.85rem;">Start a Project</a>
+      </div>
+
+      <!-- MOBILE HAMBURGER -->
+      <button id="hamburger-btn" aria-label="Open menu" style="display:none;background:none;border:none;cursor:pointer;padding:0.5rem;" onclick="toggleMenu()">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5">
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- MOBILE MENU -->
+    <div id="mobile-nav" style="flex-direction:column;padding:1rem 2rem 1.5rem;gap:1rem;background:#0A0A0A;border-top:1px solid rgba(240,124,32,0.12);">
+      <a href="#services" class="nav-link" onclick="toggleMenu()">Services</a>
+      <a href="#pillars" class="nav-link" onclick="toggleMenu()">Our Pillars</a>
+      <a href="#about" class="nav-link" onclick="toggleMenu()">About</a>
+      <a href="#contact" class="nav-link" onclick="toggleMenu()">Contact</a>
+      <a href="#contact" class="btn-primary" style="text-align:center;margin-top:0.5rem;" onclick="toggleMenu()">Start a Project</a>
+    </div>
+  </nav>
+
+  <!-- ══════════════════════════════════════════
+       HERO
+  ══════════════════════════════════════════ -->
+  <section class="hero-clip" style="position:relative;min-height:88vh;display:flex;align-items:center;overflow:hidden;background:var(--bg-base);">
+    <!-- Background image with overlay -->
+    <div style="position:absolute;inset:0;">
+      <img src="https://images.unsplash.com/photo-1647427060118-4911c9821b82?auto=format&fit=crop&w=1600&q=80" alt="Industrial facility" style="width:100%;height:100%;object-fit:cover;opacity:0.5;" />
+      <!-- Gradient overlays -->
+      <div style="position:absolute;inset:0;background:linear-gradient(to right, rgba(16,16,16,0.95) 40%, rgba(16,16,16,0.4) 100%);"></div>
+      <div style="position:absolute;inset:0;background:radial-gradient(ellipse 50% 70% at 70% 50%, rgba(240,124,32,0.07) 0%, transparent 70%);"></div>
+    </div>
+
+    <!-- Orange accent line left -->
+    <div style="position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(to bottom, transparent, var(--orange) 30%, var(--orange) 70%, transparent);"></div>
+
+    <div style="position:relative;z-index:2;max-width:1200px;margin:0 auto;padding:6rem 2rem 8rem;width:100%;">
+      <div style="max-width:700px;">
+        <div class="section-label fade-up visible">Industrial & Operations Consulting</div>
+        <h1 class="fade-up visible delay-1" style="font-size:clamp(3rem,7vw,5.5rem);font-weight:800;line-height:1.0;color:#fff;margin-bottom:0.5rem;">
+          Management<br>
+          <span style="color:var(--orange);">That Transforms.</span>
+        </h1>
+        <h2 class="fade-up visible delay-2" style="font-size:clamp(1.75rem,4vw,3rem);font-weight:700;color:#ccc;margin-bottom:1.75rem;line-height:1.1;">Results That Last.</h2>
+        <p class="fade-up visible delay-3" style="font-size:1.1rem;color:#9A9A9A;max-width:520px;margin-bottom:2.5rem;line-height:1.75;">
+          ER4 Consulting delivers end-to-end operational excellence across Processes, Operations, Maintenance, and Projects — built on engineering discipline and strategic execution.
+        </p>
+        <div class="fade-up visible delay-3" style="display:flex;gap:1rem;flex-wrap:wrap;">
+          <a href="#contact" class="btn-primary">Book a Consultation</a>
+          <a href="#pillars" class="btn-outline">Our 4 Pillars</a>
+        </div>
+
+        <!-- Stats row -->
+        <div class="fade-up visible" style="display:flex;gap:2.5rem;margin-top:3.5rem;flex-wrap:wrap;">
+          <div>
+            <div style="font-family:'Barlow Condensed',sans-serif;font-size:2.5rem;font-weight:800;color:var(--orange);line-height:1;">15+</div>
+            <div style="font-size:0.8rem;color:#8A8A8A;letter-spacing:0.08em;text-transform:uppercase;margin-top:0.25rem;">Years Experience</div>
+          </div>
+          <div style="border-left:1px solid rgba(240,124,32,0.25);padding-left:2.5rem;">
+            <div style="font-family:'Barlow Condensed',sans-serif;font-size:2.5rem;font-weight:800;color:var(--orange);line-height:1;">4</div>
+            <div style="font-size:0.8rem;color:#8A8A8A;letter-spacing:0.08em;text-transform:uppercase;margin-top:0.25rem;">Core Pillars</div>
+          </div>
+          <div style="border-left:1px solid rgba(240,124,32,0.25);padding-left:2.5rem;">
+            <div style="font-family:'Barlow Condensed',sans-serif;font-size:2.5rem;font-weight:800;color:var(--orange);line-height:1;">2</div>
+            <div style="font-size:0.8rem;color:#8A8A8A;letter-spacing:0.08em;text-transform:uppercase;margin-top:0.25rem;">Countries Served</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       INTRO STRIP
+  ══════════════════════════════════════════ -->
+  <section style="background:var(--bg-elevated);border-top:1px solid rgba(240,124,32,0.15);border-bottom:1px solid rgba(240,124,32,0.15);padding:2.5rem 2rem;">
+    <div style="max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap;">
+      <p style="font-family:'Barlow Condensed',sans-serif;font-size:1.35rem;font-weight:600;color:#ccc;letter-spacing:0.02em;max-width:720px;line-height:1.5;">
+        From standardizing core processes to leading complex capital projects — ER4 brings <span style="color:var(--orange);">engineering-grade rigour</span> and <span style="color:var(--orange);">strategic leadership</span> to every engagement.
+      </p>
+      <a href="#services" class="btn-outline" style="flex-shrink:0;">See Our Services</a>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       4 PILLARS
+  ══════════════════════════════════════════ -->
+  <section id="pillars" style="padding:6rem 2rem;background:var(--bg-base);">
+    <div style="max-width:1200px;margin:0 auto;">
+      <div style="text-align:center;margin-bottom:3.5rem;">
+        <div class="section-label fade-up">The ER4 Framework</div>
+        <h2 class="fade-up" style="font-size:clamp(2.25rem,5vw,3.5rem);font-weight:800;color:#fff;margin-bottom:1rem;">
+          4 Pillars. <span style="color:var(--orange);">One Complete Management.</span>
+        </h2>
+        <p class="fade-up" style="font-size:1rem;color:#8A8A8A;max-width:580px;margin:0 auto;">
+          A holistic consulting framework designed to align every dimension of your operation — delivering measurable, lasting results.
+        </p>
+      </div>
+
+      <!-- 2×2 Grid -->
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.25rem;">
+
+        <!-- Pillar 1 — Processes -->
+        <div class="pillar-card fade-up" style="padding:2rem;">
+          <div style="display:flex;align-items:flex-start;gap:1.25rem;margin-bottom:1.25rem;">
+            <div class="icon-box">
+              <!-- Process / flowchart icon -->
+              <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                <rect x="11" y="2" width="10" height="7" rx="1" fill="#F07C20"/>
+                <rect x="1" y="22" width="10" height="7" rx="1" fill="#F07C20"/>
+                <rect x="21" y="22" width="10" height="7" rx="1" fill="#F07C20"/>
+                <line x1="16" y1="9" x2="16" y2="16" stroke="#F07C20" stroke-width="2"/>
+                <line x1="6" y1="16" x2="26" y2="16" stroke="#F07C20" stroke-width="2"/>
+                <line x1="6" y1="16" x2="6" y2="22" stroke="#F07C20" stroke-width="2"/>
+                <line x1="26" y1="16" x2="26" y2="22" stroke="#F07C20" stroke-width="2"/>
+              </svg>
+            </div>
+            <div>
+              <div style="font-family:'Barlow Condensed',sans-serif;font-size:1.5rem;font-weight:800;color:#fff;letter-spacing:0.02em;text-transform:uppercase;">Processes</div>
+              <div style="width:40px;height:3px;background:var(--orange);margin-top:0.4rem;"></div>
+            </div>
+          </div>
+          <p style="color:#8A8A8A;font-size:0.95rem;line-height:1.75;">Standardization, efficiency, and continuous improvement. We map, redesign, and implement processes that eliminate waste and drive consistent, scalable performance.</p>
+          <ul style="margin-top:1rem;display:flex;flex-direction:column;gap:0.5rem;">
+            <li style="display:flex;align-items:center;gap:0.6rem;color:#ccc;font-size:0.875rem;">
+              <span style="width:6px;height:6px;background:var(--orange);border-radius:50%;flex-shrink:0;"></span>Process Mapping & Redesign
+            </li>
+            <li style="display:flex;align-items:center;gap:0.6rem;color:#ccc;font-size:0.875rem;">
+              <span style="width:6px;height:6px;background:var(--orange);border-radius:50%;flex-shrink:0;"></span>Standard Operating Procedures
+            </li>
+            <li style="display:flex;align-items:center;gap:0.6rem;color:#ccc;font-size:0.875rem;">
+              <span style="width:6px;height:6px;background:var(--orange);border-radius:50%;flex-shrink:0;"></span>Lean & Continuous Improvement
+            </li>
+          </ul>
+        </div>
+
+        <!-- Pillar 2 — Operations -->
+        <div class="pillar-card fade-up delay-1" style="padding:2rem;border-color:rgba(240,124,32,0.3);">
+          <div style="display:flex;align-items:flex-start;gap:1.25rem;margin-bottom:1.25rem;">
+            <div class="icon-box">
+              <!-- Gear with arrows icon -->
+              <svg width="34" height="34" viewBox="0 0 34 34" fill="none">
+                <circle cx="17" cy="17" r="6" stroke="#F07C20" stroke-width="2.5"/>
+                <path d="M17 4v3M17 27v3M4 17h3M27 17h3" stroke="#F07C20" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M8.1 8.1l2.1 2.1M23.8 23.8l2.1 2.1M8.1 25.9l2.1-2.1M23.8 10.2l2.1-2.1" stroke="#F07C20" stroke-width="2" stroke-linecap="round"/>
+                <!-- Circular arrow -->
+                <path d="M17 7 A10 10 0 0 1 27 17" stroke="#F07C20" stroke-width="2" stroke-linecap="round" fill="none"/>
+                <path d="M26 14 L28 17 L24 17" stroke="#F07C20" stroke-width="1.5" fill="none"/>
+              </svg>
+            </div>
+            <div>
+              <div style="font-family:'Barlow Condensed',sans-serif;font-size:1.5rem;font-weight:800;color:#fff;letter-spacing:0.02em;text-transform:uppercase;">Operations</div>
+              <div style="width:40px;height:3px;background:var(--orange);margin-top:0.4rem;"></div>
+            </div>
+          </div>
+          <p style="color:#8A8A8A;font-size:0.95rem;line-height:1.75;">Efficient resource management and performance optimization. We build operational frameworks that maximize throughput, reduce downtime, and strengthen your bottom line.</p>
+          <ul style="margin-top:1rem;display:flex;flex-direction:column;gap:0.5rem;">
+            <li style="display:flex;align-items:center;gap:0.6rem;color:#ccc;font-size:0.875rem;">
+              <span style="width:6px;height:6px;background:var(--orange);border-radius:50%;flex-shrink:0;"></span>Resource & Capacity Planning
+            </li>
+            <li style="display:flex;align-items:center;gap:0.6rem;color:#ccc;font-size:0.875rem;">
+              <span style="width:6px;height:6px;background:var(--orange);border-radius:50%;flex-shrink:0;"></span>KPI Design & Performance Management
+            </li>
+            <li style="display:flex;align-items:center;gap:0.6rem;color:#ccc;font-size:0.875rem;">
+              <span style="width:6px;height:6px;background:var(--orange);border-radius:50%;flex-shrink:0;"></span>Operational Risk Mitigation
+            </li>
+          </ul>
+        </div>
+
+        <!-- Pillar 3 — Maintenance -->
+        <div class="pillar-card fade-up delay-2" style="padding:2rem;">
+          <div style="display:flex;align-items:flex-start;gap:1.25rem;margin-bottom:1.25rem;">
+            <div class="icon-box">
+              <!-- Wrench + gear icon -->
+              <svg width="34" height="34" viewBox="0 0 34 34" fill="none">
+                <circle cx="20" cy="14" r="7" stroke="#F07C20" stroke-width="2.5" fill="none"/>
+                <circle cx="20" cy="14" r="2.5" fill="#F07C20"/>
+                <path d="M15.5 18.5 L6 28" stroke="#F07C20" stroke-width="3.5" stroke-linecap="round"/>
+                <path d="M5 27 L7 29" stroke="#F07C20" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div>
+              <div style="font-family:'Barlow Condensed',sans-serif;font-size:1.5rem;font-weight:800;color:#fff;letter-spacing:0.02em;text-transform:uppercase;">Maintenance</div>
+              <div style="width:40px;height:3px;background:var(--orange);margin-top:0.4rem;"></div>
+            </div>
+          </div>
+          <p style="color:#8A8A8A;font-size:0.95rem;line-height:1.75;">Reliability, availability, and optimized cost. We design maintenance strategies — preventive, predictive, and corrective — that maximize asset uptime and control life-cycle costs.</p>
+          <ul style="margin-top:1rem;display:flex;flex-direction:column;gap:0.5rem;">
+            <li style="display:flex;align-items:center;gap:0.6rem;color:#ccc;font-size:0.875rem;">
+              <span style="width:6px;height:6px;background:var(--orange);border-radius:50%;flex-shrink:0;"></span>Reliability-Centered Maintenance
+            </li>
+            <li style="display:flex;align-items:center;gap:0.6rem;color:#ccc;font-size:0.875rem;">
+              <span style="width:6px;height:6px;background:var(--orange);border-radius:50%;flex-shrink:0;"></span>Asset Management Strategy
+            </li>
+            <li style="display:flex;align-items:center;gap:0.6rem;color:#ccc;font-size:0.875rem;">
+              <span style="width:6px;height:6px;background:var(--orange);border-radius:50%;flex-shrink:0;"></span>CMMS Implementation & Optimization
+            </li>
+          </ul>
+        </div>
+
+        <!-- Pillar 4 — Projects -->
+        <div class="pillar-card fade-up delay-3" style="padding:2rem;">
+          <div style="display:flex;align-items:flex-start;gap:1.25rem;margin-bottom:1.25rem;">
+            <div class="icon-box">
+              <!-- Target / bullseye icon -->
+              <svg width="34" height="34" viewBox="0 0 34 34" fill="none">
+                <circle cx="17" cy="17" r="13" stroke="#F07C20" stroke-width="2.5" fill="none"/>
+                <circle cx="17" cy="17" r="8" stroke="#F07C20" stroke-width="2" fill="none"/>
+                <circle cx="17" cy="17" r="3.5" fill="#F07C20"/>
+                <path d="M24 10 L29 5" stroke="#F07C20" stroke-width="2" stroke-linecap="round"/>
+                <path d="M26 5 L29 5 L29 8" stroke="#F07C20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div>
+              <div style="font-family:'Barlow Condensed',sans-serif;font-size:1.5rem;font-weight:800;color:#fff;letter-spacing:0.02em;text-transform:uppercase;">Projects</div>
+              <div style="width:40px;height:3px;background:var(--orange);margin-top:0.4rem;"></div>
+            </div>
+          </div>
+          <p style="color:#8A8A8A;font-size:0.95rem;line-height:1.75;">Planning, execution, and value delivery. We manage capital and operational projects from scope definition through commissioning — on time, on budget, and to specification.</p>
+          <ul style="margin-top:1rem;display:flex;flex-direction:column;gap:0.5rem;">
+            <li style="display:flex;align-items:center;gap:0.6rem;color:#ccc;font-size:0.875rem;">
+              <span style="width:6px;height:6px;background:var(--orange);border-radius:50%;flex-shrink:0;"></span>Capital Project Management
+            </li>
+            <li style="display:flex;align-items:center;gap:0.6rem;color:#ccc;font-size:0.875rem;">
+              <span style="width:6px;height:6px;background:var(--orange);border-radius:50%;flex-shrink:0;"></span>Scope, Schedule & Budget Control
+            </li>
+            <li style="display:flex;align-items:center;gap:0.6rem;color:#ccc;font-size:0.875rem;">
+              <span style="width:6px;height:6px;background:var(--orange);border-radius:50%;flex-shrink:0;"></span>Commissioning & Handover
+            </li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       SERVICES — DETAILED ROWS
+  ══════════════════════════════════════════ -->
+  <section id="services" style="background:var(--bg-elevated);border-top:1px solid rgba(240,124,32,0.1);">
+
+    <!-- Service Row 1 — Processes (image right) -->
+    <div class="fade-up" style="max-width:1200px;margin:0 auto;padding:5rem 2rem;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;">
+      <div>
+        <div class="section-label">Pillar 01</div>
+        <h3 style="font-size:clamp(2rem,4vw,2.75rem);font-weight:800;color:#fff;margin-bottom:1rem;">Process Standardization & Continuous Improvement</h3>
+        <p style="color:#8A8A8A;line-height:1.8;margin-bottom:1.5rem;">Disorganized processes are silent profit killers. ER4 conducts deep-dive process audits, maps your value stream, and redesigns workflows to eliminate bottlenecks and variability. We don't just document — we implement.</p>
+        <p style="color:#8A8A8A;line-height:1.8;margin-bottom:2rem;">Using Lean, Six Sigma, and ISO-based methodologies, our engagements deliver measurable efficiency gains within the first 90 days.</p>
+        <a href="#contact" class="btn-primary">Discuss Your Processes</a>
+      </div>
+      <div class="service-img" style="height:380px;border:1px solid var(--border-dim);">
+        <img src="https://images.unsplash.com/photo-1598299803204-b73796f43289?auto=format&fit=crop&w=700&h=380&q=80" alt="Process engineering — worker operating industrial machinery" />
+        <span class="img-badge">Processes</span>
+      </div>
+    </div>
+
+    <hr class="hr-orange" />
+
+    <!-- Service Row 2 — Operations (image left) -->
+    <div class="fade-up" style="max-width:1200px;margin:0 auto;padding:5rem 2rem;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;">
+      <div class="service-img" style="height:380px;border:1px solid var(--border-dim);">
+        <img src="https://images.unsplash.com/photo-1652211955967-99c892925469?auto=format&fit=crop&w=700&h=380&q=80" alt="Operations — factory team at work" />
+        <span class="img-badge">Operations</span>
+      </div>
+      <div>
+        <div class="section-label">Pillar 02</div>
+        <h3 style="font-size:clamp(2rem,4vw,2.75rem);font-weight:800;color:#fff;margin-bottom:1rem;">Operational Excellence & Performance Management</h3>
+        <p style="color:#8A8A8A;line-height:1.8;margin-bottom:1.5rem;">Peak operational performance requires the right KPIs, the right resource allocation, and a culture of accountability. ER4 designs operational governance systems that give leadership real-time visibility and control.</p>
+        <p style="color:#8A8A8A;line-height:1.8;margin-bottom:2rem;">We work embedded with your teams to build capability, not dependency — ensuring improvements outlast our engagement.</p>
+        <a href="#contact" class="btn-primary">Optimize Your Operations</a>
+      </div>
+    </div>
+
+    <hr class="hr-orange" />
+
+    <!-- Service Row 3 — Maintenance (image right) -->
+    <div class="fade-up" style="max-width:1200px;margin:0 auto;padding:5rem 2rem;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;">
+      <div>
+        <div class="section-label">Pillar 03</div>
+        <h3 style="font-size:clamp(2rem,4vw,2.75rem);font-weight:800;color:#fff;margin-bottom:1rem;">Maintenance Strategy & Asset Reliability</h3>
+        <p style="color:#8A8A8A;line-height:1.8;margin-bottom:1.5rem;">Reactive maintenance is expensive. ER4 builds proactive maintenance programs grounded in RCM principles — moving organizations from breakdown firefighting to predictive, data-driven asset care.</p>
+        <p style="color:#8A8A8A;line-height:1.8;margin-bottom:2rem;">We define maintenance criticality, implement CMMS platforms, and train maintenance teams to execute with precision and consistency.</p>
+        <a href="#contact" class="btn-primary">Improve Asset Reliability</a>
+      </div>
+      <div class="service-img" style="height:380px;border:1px solid var(--border-dim);">
+        <img src="https://images.unsplash.com/photo-1621905251918-48416bd8575a?auto=format&fit=crop&w=700&h=380&q=80" alt="Maintenance — technician with hard hat and tools" />
+        <span class="img-badge">Maintenance</span>
+      </div>
+    </div>
+
+    <hr class="hr-orange" />
+
+    <!-- Service Row 4 — Projects (image left) -->
+    <div class="fade-up" style="max-width:1200px;margin:0 auto;padding:5rem 2rem;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;">
+      <div class="service-img" style="height:380px;border:1px solid var(--border-dim);">
+        <img src="https://images.unsplash.com/photo-1684966693180-45b9e18aff8d?auto=format&fit=crop&w=700&h=380&q=80" alt="Projects — engineering construction site" />
+        <span class="img-badge">Projects</span>
+      </div>
+      <div>
+        <div class="section-label">Pillar 04</div>
+        <h3 style="font-size:clamp(2rem,4vw,2.75rem);font-weight:800;color:#fff;margin-bottom:1rem;">Capital Project Planning & Delivery</h3>
+        <p style="color:#8A8A8A;line-height:1.8;margin-bottom:1.5rem;">Projects fail at the front end — unclear scope, weak planning, and misaligned stakeholders. ER4 applies rigorous project management frameworks to bring complex initiatives in on time and on budget.</p>
+        <p style="color:#8A8A8A;line-height:1.8;margin-bottom:2rem;">From feasibility and front-end engineering to execution oversight and commissioning, we manage the full project lifecycle with transparency and accountability.</p>
+        <a href="#contact" class="btn-primary">Deliver Your Next Project</a>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       ABOUT / EDUARDO
+  ══════════════════════════════════════════ -->
+  <section id="about" style="padding:6rem 2rem;background:var(--bg-base);" class="radial-glow">
+    <div style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;">
+
+      <!-- Photo + credential badge -->
+      <div class="fade-up" style="position:relative;padding-bottom:2.5rem;padding-right:2rem;">
+        <div class="service-img" style="height:520px;border:1px solid var(--border-mid);">
+          <img src="https://images.unsplash.com/photo-1600896997793-b8ed3459a17f?auto=format&fit=crop&w=600&h=520&q=80" alt="Eduardo Reis — ER4 Consulting (placeholder)" />
+        </div>
+        <!-- Floating credential card -->
+        <div style="position:absolute;bottom:0;right:0;background:var(--bg-floating);border:1px solid var(--orange);padding:1.25rem 1.5rem;min-width:220px;box-shadow:0 8px 32px rgba(0,0,0,0.6),0 0 32px rgba(240,124,32,0.1);z-index:10;">
+          <div style="font-family:'Barlow Condensed',sans-serif;font-size:1.25rem;font-weight:800;color:#fff;margin-bottom:0.25rem;">Eduardo Reis</div>
+          <div style="font-size:0.8rem;color:var(--orange);font-weight:600;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:0.75rem;">P.Eng., MBA</div>
+          <hr class="hr-orange" style="margin-bottom:0.75rem;" />
+          <div style="font-size:0.8rem;color:#8A8A8A;">Head of Operations &amp; Projects</div>
+        </div>
+      </div>
+
+      <!-- Text -->
+      <div class="fade-up delay-1">
+        <div class="section-label">About ER4</div>
+        <h2 style="font-size:clamp(2rem,4vw,3rem);font-weight:800;color:#fff;margin-bottom:1.5rem;line-height:1.1;">Engineering Discipline.<br><span style="color:var(--orange);">Strategic Leadership.</span></h2>
+        <p style="color:#8A8A8A;line-height:1.8;margin-bottom:1.25rem;">ER4 Consulting was founded on a simple premise: operational excellence isn't a one-time event — it's a system. Eduardo Reis, P.Eng., MBA, brings over 15 years of hands-on experience leading industrial operations, capital projects, and organizational transformations across Canada and Brazil.</p>
+        <p style="color:#8A8A8A;line-height:1.8;margin-bottom:2rem;">With deep expertise spanning oil & gas, mining, manufacturing, and infrastructure, ER4 operates where technical rigour meets business strategy — delivering solutions that stick.</p>
+
+        <!-- Credential tags -->
+        <div style="display:flex;flex-wrap:wrap;gap:0.75rem;margin-bottom:2.5rem;">
+          <span style="background:var(--bg-floating);border:1px solid var(--border-dim);padding:0.4rem 1rem;font-family:'Barlow Condensed',sans-serif;font-size:0.85rem;font-weight:700;color:var(--orange);letter-spacing:0.08em;text-transform:uppercase;">P.Eng.</span>
+          <span style="background:var(--bg-floating);border:1px solid var(--border-dim);padding:0.4rem 1rem;font-family:'Barlow Condensed',sans-serif;font-size:0.85rem;font-weight:700;color:var(--orange);letter-spacing:0.08em;text-transform:uppercase;">MBA</span>
+          <span style="background:var(--bg-floating);border:1px solid var(--border-dim);padding:0.4rem 1rem;font-family:'Barlow Condensed',sans-serif;font-size:0.85rem;font-weight:700;color:var(--orange);letter-spacing:0.08em;text-transform:uppercase;">Lean / Six Sigma</span>
+          <span style="background:var(--bg-floating);border:1px solid var(--border-dim);padding:0.4rem 1rem;font-family:'Barlow Condensed',sans-serif;font-size:0.85rem;font-weight:700;color:var(--orange);letter-spacing:0.08em;text-transform:uppercase;">PMP</span>
+          <span style="background:var(--bg-floating);border:1px solid var(--border-dim);padding:0.4rem 1rem;font-family:'Barlow Condensed',sans-serif;font-size:0.85rem;font-weight:700;color:var(--orange);letter-spacing:0.08em;text-transform:uppercase;">RCM</span>
+        </div>
+
+        <a href="#contact" class="btn-primary">Work With Eduardo</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       WHY ER4 — DIFFERENTIATORS STRIP
+  ══════════════════════════════════════════ -->
+  <section style="background:var(--bg-elevated);border-top:1px solid rgba(240,124,32,0.12);border-bottom:1px solid rgba(240,124,32,0.12);padding:5rem 2rem;">
+    <div style="max-width:1200px;margin:0 auto;">
+      <div style="text-align:center;margin-bottom:3rem;">
+        <div class="section-label fade-up">Why ER4</div>
+        <h2 class="fade-up" style="font-size:clamp(2rem,4vw,3rem);font-weight:800;color:#fff;">What Sets Us Apart</h2>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;">
+
+        <div class="stat-block fade-up">
+          <div style="font-family:'Barlow Condensed',sans-serif;font-size:2.75rem;font-weight:800;color:var(--orange);line-height:1;margin-bottom:0.5rem;">P.Eng.</div>
+          <div style="font-size:0.85rem;color:#ccc;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.5rem;">Licensed Engineer</div>
+          <div style="font-size:0.8rem;color:#8A8A8A;">Registered professional engineering credentials in Canada</div>
+        </div>
+
+        <div class="stat-block fade-up delay-1">
+          <div style="font-family:'Barlow Condensed',sans-serif;font-size:2.75rem;font-weight:800;color:var(--orange);line-height:1;margin-bottom:0.5rem;">Bilingual</div>
+          <div style="font-size:0.85rem;color:#ccc;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.5rem;">EN / PT</div>
+          <div style="font-size:0.8rem;color:#8A8A8A;">Serving clients in Canada and Brazil in their native language</div>
+        </div>
+
+        <div class="stat-block fade-up delay-2">
+          <div style="font-family:'Barlow Condensed',sans-serif;font-size:2.75rem;font-weight:800;color:var(--orange);line-height:1;margin-bottom:0.5rem;">Embedded</div>
+          <div style="font-size:0.85rem;color:#ccc;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.5rem;">Delivery Model</div>
+          <div style="font-size:0.8rem;color:#8A8A8A;">We work inside your teams — not from a boardroom at arm's length</div>
+        </div>
+
+        <div class="stat-block fade-up delay-3">
+          <div style="font-family:'Barlow Condensed',sans-serif;font-size:2.75rem;font-weight:800;color:var(--orange);line-height:1;margin-bottom:0.5rem;">Results</div>
+          <div style="font-size:0.85rem;color:#ccc;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.5rem;">Guaranteed Focus</div>
+          <div style="font-size:0.8rem;color:#8A8A8A;">Every engagement is scoped around measurable outcomes, not hours</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       CONTACT
+  ══════════════════════════════════════════ -->
+  <section id="contact" style="padding:6rem 2rem;background:var(--bg-base);">
+    <div style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;">
+
+      <!-- Left — info -->
+      <div class="fade-up">
+        <div class="section-label">Get In Touch</div>
+        <h2 style="font-size:clamp(2rem,4vw,3rem);font-weight:800;color:#fff;margin-bottom:1.25rem;line-height:1.1;">
+          Ready to Transform<br><span style="color:var(--orange);">Your Operations?</span>
+        </h2>
+        <p style="color:#8A8A8A;line-height:1.8;margin-bottom:2.5rem;">Whether you're looking to streamline a specific process or overhaul an entire operation, ER4 starts with a free consultation. Let's talk about your challenges.</p>
+
+        <div style="display:flex;flex-direction:column;gap:1.25rem;">
+          <a href="mailto:edureis.ER4@gmail.com" style="text-decoration:none;display:flex;align-items:center;gap:1rem;padding:1rem 1.25rem;background:var(--bg-elevated);border:1px solid var(--border-dim);transition:border-color 0.2s ease;" onmouseover="this.style.borderColor='var(--orange)'" onmouseout="this.style.borderColor='var(--border-dim)'">
+            <div class="icon-box" style="width:44px;height:44px;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F07C20" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <div>
+              <div style="font-size:0.75rem;color:#8A8A8A;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:0.2rem;">Email</div>
+              <div style="color:#fff;font-weight:500;">edureis.ER4@gmail.com</div>
+            </div>
+          </a>
+
+          <a href="tel:+14034003958" style="text-decoration:none;display:flex;align-items:center;gap:1rem;padding:1rem 1.25rem;background:var(--bg-elevated);border:1px solid var(--border-dim);transition:border-color 0.2s ease;" onmouseover="this.style.borderColor='var(--orange)'" onmouseout="this.style.borderColor='var(--border-dim)'">
+            <div class="icon-box" style="width:44px;height:44px;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F07C20" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.67A2 2 0 012 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+            </div>
+            <div>
+              <div style="font-size:0.75rem;color:#8A8A8A;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:0.2rem;">Phone (Canada)</div>
+              <div style="color:#fff;font-weight:500;">+1 403 400 3958</div>
+            </div>
+          </a>
+
+          <a href="tel:+5531971796018" style="text-decoration:none;display:flex;align-items:center;gap:1rem;padding:1rem 1.25rem;background:var(--bg-elevated);border:1px solid var(--border-dim);transition:border-color 0.2s ease;" onmouseover="this.style.borderColor='var(--orange)'" onmouseout="this.style.borderColor='var(--border-dim)'">
+            <div class="icon-box" style="width:44px;height:44px;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F07C20" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.67A2 2 0 012 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+            </div>
+            <div>
+              <div style="font-size:0.75rem;color:#8A8A8A;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:0.2rem;">Phone (Brazil)</div>
+              <div style="color:#fff;font-weight:500;">+55 31 97179 6018</div>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right — form -->
+      <div class="fade-up delay-1" style="background:var(--bg-elevated);border:1px solid var(--border-dim);padding:2.5rem;">
+        <h3 style="font-family:'Barlow Condensed',sans-serif;font-size:1.5rem;font-weight:800;color:#fff;margin-bottom:0.5rem;">Send a Message</h3>
+        <p style="font-size:0.875rem;color:#8A8A8A;margin-bottom:2rem;">We'll respond within one business day.</p>
+
+        <form onsubmit="handleSubmit(event)" style="display:flex;flex-direction:column;gap:1rem;">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+            <div>
+              <label style="font-size:0.75rem;color:#8A8A8A;text-transform:uppercase;letter-spacing:0.1em;display:block;margin-bottom:0.4rem;">First Name</label>
+              <input type="text" placeholder="John" class="form-field" required />
+            </div>
+            <div>
+              <label style="font-size:0.75rem;color:#8A8A8A;text-transform:uppercase;letter-spacing:0.1em;display:block;margin-bottom:0.4rem;">Last Name</label>
+              <input type="text" placeholder="Smith" class="form-field" required />
+            </div>
+          </div>
+          <div>
+            <label style="font-size:0.75rem;color:#8A8A8A;text-transform:uppercase;letter-spacing:0.1em;display:block;margin-bottom:0.4rem;">Email</label>
+            <input type="email" placeholder="you@company.com" class="form-field" required />
+          </div>
+          <div>
+            <label style="font-size:0.75rem;color:#8A8A8A;text-transform:uppercase;letter-spacing:0.1em;display:block;margin-bottom:0.4rem;">Company</label>
+            <input type="text" placeholder="Your Company" class="form-field" />
+          </div>
+          <div>
+            <label style="font-size:0.75rem;color:#8A8A8A;text-transform:uppercase;letter-spacing:0.1em;display:block;margin-bottom:0.4rem;">Area of Interest</label>
+            <select class="form-field" style="cursor:pointer;appearance:none;background-image:url('data:image/svg+xml,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 12 12\"><path d=\"M2 4l4 4 4-4\" stroke=\"%238A8A8A\" stroke-width=\"1.5\" fill=\"none\"/></svg>');background-repeat:no-repeat;background-position:right 1rem center;">
+              <option value="" disabled selected>Select a pillar...</option>
+              <option>Processes</option>
+              <option>Operations</option>
+              <option>Maintenance</option>
+              <option>Projects</option>
+              <option>Multiple / Not Sure</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-size:0.75rem;color:#8A8A8A;text-transform:uppercase;letter-spacing:0.1em;display:block;margin-bottom:0.4rem;">Message</label>
+            <textarea placeholder="Describe your challenge or project..." class="form-field" rows="4" style="resize:vertical;"></textarea>
+          </div>
+          <button type="submit" class="btn-primary" style="width:100%;margin-top:0.5rem;text-align:center;">Send Message</button>
+        </form>
+
+        <div id="form-success" style="display:none;text-align:center;padding:2rem;">
+          <svg width="48" height="48" viewBox="0 0 48 48" fill="none" style="margin:0 auto 1rem;display:block;">
+            <circle cx="24" cy="24" r="22" stroke="#F07C20" stroke-width="2.5"/>
+            <path d="M14 24l7 7 13-14" stroke="#F07C20" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <div style="font-family:'Barlow Condensed',sans-serif;font-size:1.5rem;font-weight:800;color:#fff;margin-bottom:0.5rem;">Message Sent!</div>
+          <div style="font-size:0.9rem;color:#8A8A8A;">We'll be in touch within one business day.</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       FOOTER
+  ══════════════════════════════════════════ -->
+  <footer style="background:#0A0A0A;border-top:1px solid rgba(240,124,32,0.15);padding:4rem 2rem 2rem;">
+    <div style="max-width:1200px;margin:0 auto;">
+
+      <!-- Top footer grid -->
+      <div style="display:grid;grid-template-columns:2fr 1fr 1fr 1.5fr;gap:3rem;margin-bottom:3rem;flex-wrap:wrap;">
+
+        <!-- Brand col -->
+        <div>
+          <!-- Logo text -->
+          <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:1.25rem;">
+            <div style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-style:italic;font-size:2rem;color:var(--orange);letter-spacing:-0.03em;line-height:1;">ER4</div>
+            <div style="display:flex;flex-direction:column;line-height:1;">
+              <span style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.1rem;color:#fff;letter-spacing:0.08em;text-transform:uppercase;">ER4</span>
+              <span style="font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:0.6rem;color:var(--orange);letter-spacing:0.2em;text-transform:uppercase;">CONSULTING</span>
+            </div>
+          </div>
+          <p style="font-size:0.875rem;color:#8A8A8A;line-height:1.75;max-width:280px;margin-bottom:1.25rem;">Management That Transforms. Results That Last.</p>
+          <p style="font-size:0.8rem;color:#555;line-height:1.6;">Serving industrial clients across Canada and Brazil with engineering-grade consulting in operations, processes, maintenance, and projects.</p>
+        </div>
+
+        <!-- Services col -->
+        <div>
+          <div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.85rem;color:#fff;letter-spacing:0.12em;text-transform:uppercase;margin-bottom:1.25rem;">Services</div>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:0.6rem;">
+            <li><a href="#pillars" class="footer-link">Processes</a></li>
+            <li><a href="#pillars" class="footer-link">Operations</a></li>
+            <li><a href="#pillars" class="footer-link">Maintenance</a></li>
+            <li><a href="#pillars" class="footer-link">Projects</a></li>
+          </ul>
+        </div>
+
+        <!-- Company col -->
+        <div>
+          <div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.85rem;color:#fff;letter-spacing:0.12em;text-transform:uppercase;margin-bottom:1.25rem;">Company</div>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:0.6rem;">
+            <li><a href="#about" class="footer-link">About</a></li>
+            <li><a href="#contact" class="footer-link">Contact</a></li>
+            <li><a href="#contact" class="footer-link">Free Consultation</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact col -->
+        <div>
+          <div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.85rem;color:#fff;letter-spacing:0.12em;text-transform:uppercase;margin-bottom:1.25rem;">Contact</div>
+          <div style="display:flex;flex-direction:column;gap:0.75rem;">
+            <a href="mailto:edureis.ER4@gmail.com" class="footer-link" style="display:flex;align-items:center;gap:0.6rem;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#F07C20" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              edureis.ER4@gmail.com
+            </a>
+            <a href="tel:+14034003958" class="footer-link" style="display:flex;align-items:center;gap:0.6rem;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#F07C20" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.67A2 2 0 012 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+              +1 403 400 3958
+            </a>
+            <a href="tel:+5531971796018" class="footer-link" style="display:flex;align-items:center;gap:0.6rem;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#F07C20" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.67A2 2 0 012 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+              +55 31 97179 6018
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Bottom bar -->
+      <hr class="hr-orange" style="margin-bottom:1.5rem;" />
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;">
+        <div style="font-size:0.8rem;color:#555;">&copy; 2024 ER4 Consulting. All rights reserved.</div>
+        <div style="font-size:0.8rem;color:#555;font-family:'Barlow Condensed',sans-serif;letter-spacing:0.05em;">GESTÃO QUE TRANSFORMA. <span style="color:var(--orange);">RESULTADOS QUE FICAM.</span></div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ══════════════════════════════════════════
+       RESPONSIVE CSS OVERRIDES
+  ══════════════════════════════════════════ -->
+  <style>
+    @media (max-width: 1024px) {
+      #services > div[style*="grid-template-columns:1fr 1fr"] {
+        grid-template-columns: 1fr !important;
+      }
+      #about > div[style*="grid-template-columns:1fr 1fr"] {
+        grid-template-columns: 1fr !important;
+      }
+      #contact > div[style*="grid-template-columns:1fr 1fr"] {
+        grid-template-columns: 1fr !important;
+      }
+      footer > div > div[style*="grid-template-columns:2fr"] {
+        grid-template-columns: 1fr 1fr !important;
+      }
+    }
+    @media (max-width: 768px) {
+      .hidden-mobile { display: none !important; }
+      #hamburger-btn { display: flex !important; }
+      footer > div > div[style*="grid-template-columns"] {
+        grid-template-columns: 1fr !important;
+      }
+    }
+  </style>
+
+  <!-- ══════════════════════════════════════════
+       JS — Scroll Animations + Mobile Nav + Form
+  ══════════════════════════════════════════ -->
+  <script>
+    // Intersection observer for fade-up
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.fade-up').forEach(el => {
+      if (!el.classList.contains('visible')) observer.observe(el);
+    });
+
+    // Mobile nav toggle
+    function toggleMenu() {
+      const nav = document.getElementById('mobile-nav');
+      nav.classList.toggle('open');
+    }
+
+    // Form submission
+    function handleSubmit(e) {
+      e.preventDefault();
+      e.target.style.display = 'none';
+      document.getElementById('form-success').style.display = 'block';
+    }
+
+    // Sticky nav shadow on scroll
+    const navbar = document.querySelector('nav');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 10) {
+        navbar.style.boxShadow = '0 4px 40px rgba(0,0,0,0.7)';
+      } else {
+        navbar.style.boxShadow = '0 4px 32px rgba(0,0,0,0.5)';
+      }
+    }, { passive: true });
+  </script>
+
+</body>
+</html>
